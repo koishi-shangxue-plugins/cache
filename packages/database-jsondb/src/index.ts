@@ -1,7 +1,8 @@
-import { Context, Schema, Driver, Selection, Dict, deepEqual, executeUpdate, Eval } from 'koishi'
+import { Context, Schema, Driver, Model, RuntimeError, Selection, Dict, deepEqual, executeUpdate, Eval } from 'koishi'
 import { resolve } from 'node:path'
 import { DatabaseFileDriver } from './file-driver'
 import { evaluateQuery, getValue } from './query'
+import { collectUniqueKeys, findDuplicate } from './unique'
 
 const DATABASE_PATH = 'data/database/jsondb'
 const MAX_FILE_SIZE = 1024 * 1024
@@ -257,6 +258,7 @@ class JsonDBDriver extends Driver {
       }
     }
 
+    this.assertUnique(table as string, row, tableData)
     tableData.push(row)
     this.scheduleTableWrite(table as string)
     return row
@@ -291,6 +293,7 @@ class JsonDBDriver extends Driver {
           row[primaryKey] = maxId + 1
         }
       }
+      this.assertUnique(table as string, row, tableData)
       tableData.push(row)
       result.inserted += 1
     }
@@ -363,6 +366,15 @@ class JsonDBDriver extends Driver {
 
   private activeIndexes() {
     return this.transactionalIndexes ?? this.indexStore
+  }
+
+  private assertUnique(table: string, row: {}, tableData: any[]) {
+    const uniqueKeysList = collectUniqueKeys(this.model(table), this.activeIndexes()[table] ?? [])
+    const conflict = findDuplicate(tableData, row, uniqueKeysList)
+    if (!conflict) return
+
+    const fields = conflict.map(key => `${table}.${key}`).join(', ')
+    throw new RuntimeError('duplicate-entry', `UNIQUE constraint failed: ${fields}`)
   }
 
   private scheduleTableWrite(table: string) {
