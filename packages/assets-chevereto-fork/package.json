@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-assets-chevereto-fork",
   "description": "Serve assets on [chevereto.com](https://chevereto.com/)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -10,7 +10,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git"
+    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git",
+    "directory": "packages/assets-chevereto-fork"
   },
   "bugs": {
     "url": "https://github.com/koishi-shangxue-plugins/service-more/issues"

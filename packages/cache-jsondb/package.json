@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-cache-jsondb",
   "description": "JSON DB cache service for Koishi",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -11,7 +11,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git"
+    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git",
+    "directory": "packages/cache-jsondb"
   },
   "bugs": {
     "url": "https://github.com/koishi-shangxue-plugins/service-more/issues"

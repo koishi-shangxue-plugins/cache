@@ -1,6 +1,6 @@
 {
   "name": "koishi-plugin-ffmpeg-path",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "允许指定 FFmpeg 可执行文件路径，或自动下载 FFmpeg。",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
@@ -12,7 +12,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git"
+    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git",
+    "directory": "packages/ffmpeg-path"
   },
   "bugs": {
     "url": "https://github.com/koishi-shangxue-plugins/service-more/issues"

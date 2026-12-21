@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-cron-fix",
   "description": "cron-fix",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -34,7 +34,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/koishi-shangxue-plugins/koishi-shangxue-apps.git"
+    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git",
+    "directory": "packages/cron-fix"
   },
   "dependencies": {
     "cron-parser": "^5.5.0"

@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-logger-logs",
   "description": "Dump log files for Koishi",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -13,7 +13,8 @@
   "license": "AGPL-3.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git"
+    "url": "git+https://github.com/koishi-shangxue-plugins/service-more.git",
+    "directory": "packages/logger-logs"
   },
   "bugs": {
     "url": "https://github.com/koishi-shangxue-plugins/service-more/issues"
